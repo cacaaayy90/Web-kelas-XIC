@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Kelas XI-C</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body,html{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#cfe9ff;
+  scroll-behavior:smooth;
+  user-select:none;
+}
+
+/* LOADING */
+#loading{
+  position:fixed;
+  inset:0;
+  background:#cfe9ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+.loader{
+  width:40px;
+  height:40px;
+  border:4px solid #9ccfff;
+  border-top:4px solid #2563eb;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:url('foto_kelas.jpg') center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.35);
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  color:#fff;
+}
+.hero h1{font-size:2.5rem;margin:0}
+.hero p{opacity:.9}
+
+/* SOCIAL */
+.social{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  margin-top:20px;
+}
+.social a{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  overflow:hidden;
+  display:flex;
+}
+.social img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.3s;
+}
+.social img:hover{transform:scale(1.15)}
+
+/* SECTION */
+section{
+  background:#eaf5ff;
+  margin:18px;
+  padding:30px 18px;
+  border-radius:16px;
+  opacity:0;
+  transform:translateY(30px);
+  transition:.8s;
+}
+section.show{opacity:1;transform:none}
+h2{text-align:center;color:#1e3a8a;margin-bottom:25px}
+
+/* STRUKTUR + GARIS ALUR */
+.diagram{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:28px;
+}
+.card{
+  background:#bfdbfe;
+  padding:12px 18px;
+  border-radius:14px;
+  text-align:center;
+  min-width:180px;
+  font-size:.9em;
+  position:relative;
+}
+.line-vertical{
+  width:2px;
+  height:25px;
+  background:#2563eb;
+}
+.row{
+  display:flex;
+  gap:25px;
+  position:relative;
+}
+.row::before{
+  content:"";
+  position:absolute;
+  top:-18px;
+  left:50%;
+  width:2px;
+  height:18px;
+  background:#2563eb;
+}
+.row::after{
+  content:"";
+  position:absolute;
+  top:-18px;
+  left:0;
+  right:0;
+  height:2px;
+  background:#2563eb;
+}
+
+/* ANGGOTA */
+.anggota{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:12px;
+}
+
+/* TABLE */
+.table-wrap{overflow-x:auto}
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+  border-radius:14px;
+  overflow:hidden;
+}
+th,td{
+  padding:10px;
+  border:1px solid #bfdbfe;
+  text-align:center;
+  font-size:.9em;
+}
+th{background:#3b82f6;color:#fff}
+
+/* FOOTER */
+footer{
+  background:#3b82f6;
+  color:#fff;
+  text-align:center;
+  padding:14px;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body oncontextmenu="return false">
+
+<div id="loading"><div class="loader"></div></div>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1>Web Kelas X</h1>
+    <p>Informasi Lengkap Kelas</p>
+    <div class="social">
+      <a href="https://www.instagram.com/elevnnsciences_" target="_blank">
+        <img src="logo_ig.jpg">
+      </a>
+      <a href="https://tiktok.com/@elevennsciences" target="_blank">
+        <img src="logo_tiktok.jpg">
+      </a>
+    </div>
+  </div>
+</div>
+
+<section>
+<h2>Wali Kelas</h2>
+<div class="diagram">
+  <div class="card"><b>Wali Kelas</b><br>Ibu Aini</div>
+</div>
+</section>
+
+<section>
+<h2>Struktur Kelas</h2>
+<div class="diagram">
+  <div class="card"><b>Ketua</b><br>Muhammad Regan Alisanriyanto</div>
+  <div class="line-vertical"></div>
+
+  <div class="card"><b>Wakil</b><br>M. Abdi Saputra</div>
+  <div class="line-vertical"></div>
+
+  <div class="row">
+    <div class="card"><b>Sekretaris 1</b><br>Mahdatulismi</div>
+    <div class="card"><b>Sekretaris 2</b><br>Yulianti Putri Hertias</div>
+  </div>
+
+  <div class="line-vertical"></div>
+
+  <div class="card"><b>Bendahara</b><br>Arthalita Julianti</div>
+</div>
+</section>
+
+<section>
+<h2>Anggota Kelas</h2>
+<div class="anggota">
+  <div class="card">Adji Taufik Rahman</div>
+  <div class="card">Aidil Adha</div>
+  <div class="card">Andika</div>
+  <div class="card">Annisa Nur Ramadhani</div>
+  <div class="card">Maulida</div>
+  <div class="card">Bunga Dianti Pratiwi</div>
+  <div class="card">Elsa Miranda</div>
+  <div class="card">Febiano Jaya Saputra</div>
+  <div class="card">Iqlima Ramadhani</div>
+  <div class="card">Jezika Afriliya</div>
+  <div class="card">Misda Nuraini</div>
+  <div class="card">Muhammad Hairil Akbar</div>
+  <div class="card">Muhammad Ogi Setiawan</div>
+  <div class="card">Muhammad Rifki</div>
+  <div class="card">Muhammad Tsauqif Firza</div>
+  <div class="card">Mutiara Ramadhani</div>
+  <div class="card">Nabila</div>
+  <div class="card">Revan</div>
+  <div class="card">Salsabilla Suhidah</div>
+  <div class="card">Siti Nur Fadhilah</div>
+  <div class="card">Suci Rahmadani</div>
+</div>
+</section>
+
+<section>
+<h2>Jadwal Pelajaran</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Hari</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><td>Senin</td><td>MTK TL</td><td>Inggris</td><td>Informatika</td><td>-</td><td>-</td></tr>
+<tr><td>Selasa</td><td>PJOK</td><td>Biologi</td><td>Agama</td><td>Fisika</td><td>Informatika</td></tr>
+<tr><td>Rabu</td><td>Kimia</td><td>Mulok</td><td>Seni</td><td>PPKN</td><td>MTK</td></tr>
+<tr><td>Kamis</td><td>Bio TL</td><td>B. Indo</td><td>MTK TL</td><td>Fisika TL</td><td>-</td></tr>
+<tr><td>Jum'at</td><td>Kimia</td><td>Sejarah</td><td>-</td><td>-</td><td>-</td></tr>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Jadwal Piket</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Senin</th><th>Selasa</th><th>Rabu</th><th>Kamis</th><th>Jum'at</th></tr>
+<tr>
+<td>Adji<br>Sokif<br>Revan<br>Andika<br>Dila<br>Nabila</td>
+<td>Abdi<br>Aidil<br>Ogi<br>Bunga<br>Tiara</td>
+<td>Hairil<br>Lida<br>Suci<br>Aini<br>Jezika</td>
+<td>Regan<br>Elsa<br>Ima<br>Salsa<br>Ismi</td>
+<td>Rifki<br>Febi<br>Annisa<br>Artha<br>Yuli</td>
+</tr>
+</table>
+</div>
+</section>
+
+<footer>© 2026 kelas XI-C</footer>
+
+<script>
+window.onload=()=>document.getElementById("loading").style.display="none";
+
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+  sections.forEach(s=>{
+    if(s.getBoundingClientRect().top<innerHeight-100)
+      s.classList.add("show");
+  });
+});
+
+// SECURITY
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey&&(e.key==="u"||e.key==="s"))e.preventDefault();
+});
+</script>
+
+</body>
+</html>
